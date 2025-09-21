@@ -1,6 +1,8 @@
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Psycopg2](https://img.shields.io/badge/Psycopg2-2.9.7-336791?logo=postgresql&logoColor=white)](https://www.psycopg.org/)
-[![Urwid](https://img.shields.io/badge/Urwid-2.1.2-ff69b4)](http://urwid.org/)
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Psycopg2](https://img.shields.io/badge/Psycopg2-2.9.10-336791?logo=postgresql&logoColor=white)](https://www.psycopg.org/)
+[![Urwid](https://img.shields.io/badge/Urwid-3.0.2-ff69b4)](http://urwid.org/)
+[![bcrypt](https://img.shields.io/badge/bcrypt-4.3.0-yellow)](https://github.com/pyca/bcrypt/)
+[![cryptography](https://img.shields.io/badge/cryptography-45.0.4-blue)](https://cryptography.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 
