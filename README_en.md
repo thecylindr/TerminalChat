@@ -1,4 +1,4 @@
-📄 **TerminalChat** is designed to communicate with people over SSH protocol. It focuses only on a small society/company of people who can trust each other, but not for big purposes. For larger purposes, you can use your version as you wish. The connection to this application is used via SSH, it is recommended to configure it for security reasons and write an auto-script for connecting to TerminalChat __(TC)__.
+📄 **TerminalChat** is created to communicate with people over SSH protocol. It focuses only on a small society/company of people who can trust each other, but not for big purposes. For larger purposes, you can use your version as you wish. The connection to this application is used via SSH, it is recommended to configure it for security reasons and write an auto-script for connecting to TerminalChat __(TC)__.
 
 ⚠️ **Prerequisites**
 Before starting, ensure your system has:
@@ -19,7 +19,7 @@ Use SSH keys instead of passwords:
    ```
 - Make the connection script automatically activated
     ```
-    cd <путь к проекту>
+    cd <path to project>
     source myenv/bin/activate
     python3.13 main.py client
     ```
@@ -54,7 +54,6 @@ Clone the repository and navigate to its directory:
     ```
   Linux/macOS:
     ```
-    bash
     source ./venv/bin/activate
     ```
 
