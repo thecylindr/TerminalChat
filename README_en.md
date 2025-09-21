@@ -25,49 +25,51 @@ Use SSH keys instead of passwords:
     source myenv/bin/activate
     python3.13 main.py client
     ```
-Change default port (optional but recommended):
+Change standart port (optional but recommended):
 - On server in /etc/ssh/sshd_config change Port 22 to another (e.g., Port 2222)
 - Don't forget to open the new port in firewall: sudo ufw allow 2222/tcp
 
 Use **Fail2Ban**: Install and configure Fail2Ban to block IP addresses with suspicious activity.
 
-🛠 **Installation and Launch (Development)**
+---
 
-Clone the repository and navigate to its directory:
+## 🛠 **Installation and Launch (Development)**
+
+1. **Clone the repository and navigate to its directory**:
     ```
     git clone <url repo>
     cd <path in project>
     ```
 
-1. **Create virtual environment (venv)**
-  Windows:
+2. **Create virtual environment (venv)**
+  - Windows:
     ```
     python -m venv venv
     Linux/macOS:
     ```
-  Linux:
+  - Linux:
     ```
     python3 -m venv venv
     ```
 
-2. Activate virtual environment
-  Windows (CMD/PowerShell):
+3. **Activate virtual environment**
+  - Windows (CMD/PowerShell):
     ```
     .\venv\Scripts\activate
     ```
-  Linux/macOS:
+  - Linux/macOS:
     ```
     source ./venv/bin/activate
     ```
 
-3. Install dependencies from requirements.txt
+4. **Install dependencies from requirements.txt**
 
-Ensure virtual environment is activated and run:
+- Ensure virtual environment is activated and run:
     ```
     pip install -r requirements.txt
     ```
 
-4. Create .env file for the application:
+5. **Create .env file for the application:**
     ```
     HOST = 127.0.0.1
     PORT = 9745
@@ -94,25 +96,27 @@ Ensure virtual environment is activated and run:
     ACCOUNT_LIMIT=1
     ```
 
-5. Launch the application
+6. **Launch the application**
 
-The application consists of two parts: server and client. They must be launched in the correct order.
+- The application consists of two parts: server and client. They must be launched in the correct order.
 
-**🖥 Launch Server**:
+6.1 **🖥 Launch Server**:
 
-The server must be launched first. It will wait for client connections.
+- The server must be launched first. It will wait for client connections.
     ```
     python main.py server
     ```
 
-**👤 Launch Client**:
+6.2 **👤 Launch Client**:
 
-Launch the client in a separate terminal (with venv activated and in the same project directory).
+- Launch the client in a separate terminal (with venv activated and in the same project directory).
     ```
     python main.py client
     ```
 
-**📚 Python Libraries Used**
+---
+
+## **📚 Python Libraries Used**
 - bcrypt
 - urwid
 - python-dotenv
@@ -133,3 +137,6 @@ Launch the client in a separate terminal (with venv activated and in the same pr
 - Separate user is created for the application
 - Automatic updates are configured
 - bcrypt keys are custom, not default ones
+
+## **👤 Contacts**
+- Dmitrijzloj2006@yandex.ru
