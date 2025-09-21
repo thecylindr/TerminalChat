@@ -98,21 +98,21 @@ Ensure virtual environment is activated and run:
 
 The application consists of two parts: server and client. They must be launched in the correct order.
 
-Launch Server:
+**🖥 Launch Server**:
 
 The server must be launched first. It will wait for client connections.
     ```
     python main.py server
     ```
 
-Launch Client:
+**👤 Launch Client**:
 
 Launch the client in a separate terminal (with venv activated and in the same project directory).
     ```
     python main.py client
     ```
 
-📚 Python Libraries Used
+**📚 Python Libraries Used**
 - bcrypt
 - urwid
 - python-dotenv
