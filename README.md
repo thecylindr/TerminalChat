@@ -85,7 +85,7 @@
     // Данные о пользователе
     URL_CREATOR='https://gitflic.ru/user/cylindr'
     CREATOR='Цилиндр'
-    LOCATION='Феодосия'
+    LOCATION='Москва'
 
     // Сколько аккаунтов можно будет создать подключаясь на TerminalChat
     ACCOUNT_LIMIT=1
