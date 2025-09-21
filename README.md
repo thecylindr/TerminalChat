@@ -65,31 +65,31 @@
     ```
 
 4. Создание .env файла для работы программы:
-```
-HOST = 127.0.0.1
-PORT = 9745
-SIZE_SOCKET = 1024
+    ```
+    HOST = 127.0.0.1
+    PORT = 9745
+    SIZE_SOCKET = 1024
 
-BOOL_JOIN_LEAVE = True
+    BOOL_JOIN_LEAVE = True
 
-// Информация о пользователе БД postgres
-DB_NAME="db_name"
-DB_USER="db_user"
-DB_PASSWORD="db_password"
-DB_HOST=127.0.0.1
-DB_PORT=5432
+    // Информация о пользователе БД postgres
+    DB_NAME="db_name"
+    DB_USER="db_user"
+    DB_PASSWORD="db_password"
+    DB_HOST=127.0.0.1
+    DB_PORT=5432
 
-// Версия TerminalChat
-VERSION=0.1.6.7
+    // Версия TerminalChat
+    VERSION=0.1.6.7
 
-// Данные о пользователе
-URL_CREATOR='https://gitflic.ru/user/cylindr'
-CREATOR='Цилиндр'
-LOCATION='Феодосия'
+    // Данные о пользователе
+    URL_CREATOR='https://gitflic.ru/user/cylindr'
+    CREATOR='Цилиндр'
+    LOCATION='Феодосия'
 
-// Сколько аккаунтов можно будет создать подключаясь на TerminalChat
-ACCOUNT_LIMIT=1
-```
+    // Сколько аккаунтов можно будет создать подключаясь на TerminalChat
+    ACCOUNT_LIMIT=1
+    ```
 
 5. Запуск приложения
 Приложение состоит из двух частей: сервера и клиента. Их нужно запускать в правильном порядке.
@@ -107,3 +107,9 @@ ACCOUNT_LIMIT=1
     ```
 
 Библиотеки которые здесь используются на Python: bcrypt, urwid, python-dotenv, psycopg2-binary.
+
+❓ **Справочник**
+Взаимодействие: F1, F2, F3, F4.
+Перемещаться стрелочками по интерфейсу
+Все сообщения в личном чате шифруются по bcrypt.
+Глобальный чат НЕ ШИФРУЕТСЯ В БД
