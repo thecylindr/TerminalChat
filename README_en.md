@@ -1,12 +1,14 @@
 📄 **TerminalChat** is created to communicate with people over SSH protocol. It focuses only on a small society/company of people who can trust each other, but not for big purposes. For larger purposes, you can use your version as you wish. The connection to this application is used via SSH, it is recommended to configure it for security reasons and write an auto-script for connecting to TerminalChat __(TC)__.
 
 ⚠️ **Prerequisites**
+
 Before starting, ensure your system has:
 - Python 3.13 (Official website)
 - PostgreSQL (Official website)
 - SSH client (usually pre-installed on Linux/macOS; for Windows - OpenSSH)
 
 🔐 **Settings SSH-Security**
+
 **WARNING**: Proper SSH configuration is critical for your server's security.
 
 Use SSH keys instead of passwords:
@@ -30,6 +32,7 @@ Change default port (optional but recommended):
 Use **Fail2Ban**: Install and configure Fail2Ban to block IP addresses with suspicious activity.
 
 🛠 **Installation and Launch (Development)**
+
 Clone the repository and navigate to its directory:
     ```
     git clone <url repo>
@@ -58,6 +61,7 @@ Clone the repository and navigate to its directory:
     ```
 
 3. Install dependencies from requirements.txt
+
 Ensure virtual environment is activated and run:
     ```
     pip install -r requirements.txt
@@ -91,15 +95,18 @@ Ensure virtual environment is activated and run:
     ```
 
 5. Launch the application
+
 The application consists of two parts: server and client. They must be launched in the correct order.
 
 Launch Server:
+
 The server must be launched first. It will wait for client connections.
     ```
     python main.py server
     ```
 
 Launch Client:
+
 Launch the client in a separate terminal (with venv activated and in the same project directory).
     ```
     python main.py client
