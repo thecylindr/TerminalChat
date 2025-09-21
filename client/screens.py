@@ -15,7 +15,7 @@ from database.db import (
     store_private_message, get_undelivered_messages,
     get_private_messages_history, delete_chat_history,
     store_global_message, get_global_messages, get_all_usernames,
-    delete_chat_history, get_online_users, get_all_users_with_status
+    get_online_users, get_all_users_with_status
 )
 
 # === Login Screen ===
@@ -648,6 +648,46 @@ def private_chat_screen():
             print(f"Ошибка выбора пользователя: {e}")
             return None
 
+    def delete_current_chat():
+        """Очистить историю текущего выбранного чата"""
+        if not app_state.current_private:
+            app_state.private_log.body.append(
+                urwid.Text(('error', "Нет выбранного чата для очистки")))
+            app_state.private_log.set_focus(len(app_state.private_log.body) - 1)
+            return False
+        
+        try:
+            username_to_delete = app_state.current_private
+            
+            # Удаляем из базы данных
+            success = delete_chat_history(app_state.username, username_to_delete)
+            if not success:
+                app_state.private_log.body.append(
+                    urwid.Text(('error', "Ошибка удаления истории из базы данных")))
+                app_state.private_log.set_focus(len(app_state.private_log.body) - 1)
+                return False
+            
+            # Очищаем локальный буфер сообщений (но не удаляем сам чат)
+            if username_to_delete in app_state.private_buffers:
+                app_state.private_buffers[username_to_delete] = urwid.SimpleListWalker([])
+            
+            # Обновляем отображение чата
+            app_state.private_log.body = app_state.private_buffers[username_to_delete]
+            chat_box.set_title(f"Личный чат с {get_nickname(username_to_delete) or username_to_delete}")
+            
+            # Добавляем сообщение об очистке
+            app_state.private_log.body.append(
+                urwid.Text(('success', f"История чата с {username_to_delete} полностью очищена")))
+            app_state.private_log.set_focus(len(app_state.private_log.body) - 1)
+            
+            return True
+            
+        except Exception as e:
+            app_state.private_log.body.append(
+                urwid.Text(('error', f"Ошибка очистки чата: {str(e)}")))
+            app_state.private_log.set_focus(len(app_state.private_log.body) - 1)
+            return False
+
     # Автовыбор первого пользователя
     if user_list:
         try:
@@ -725,6 +765,8 @@ def private_chat_screen():
                 app_state.loop.widget = rules_screen()
             elif key in ('f4', 'F4'):
                 app_state.loop.widget = help_screen()
+            elif key in ('f9', 'F9'):
+                delete_current_chat()
             elif key == 'enter':
                 if frame.focus_part == 'footer' or (frame.focus_part == 'body' and columns.focus_position == 1):
                     if send_private_message():
@@ -744,7 +786,7 @@ def private_chat_screen():
         header=header(),
         body=columns,
         footer=urwid.AttrMap(
-            urwid.Text("F1: Общий чат | F3: Правила | F4: Справочник | ↑↓ Выбор | ←→ Навигация", align='center'),
+            urwid.Text("F1: Общий чат | F3: Правила | F4: Справочник | F9: Удалить чат | ↑↓ Выбор | ←→ Навигация", align='center'),
             'footer'
         )
     )
@@ -755,7 +797,6 @@ def private_chat_screen():
     
     app_state.loop.unhandled_input = handle_keys
     return frame
-
 
 # === Rules Screen ===
 def rules_screen():
