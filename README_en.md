@@ -146,9 +146,11 @@ Use **Fail2Ban**: Install and configure `Fail2Ban to block IP addresses` with su
 - Separate user is created for the application
 - Automatic updates are configured
 - bcrypt keys are custom, not default ones
+
 ---
 
 ## **Project Structure**
+
 - Main Project Directory
 
 File/Directory name  | Content of File/Directory
@@ -160,7 +162,6 @@ cfg.py             | Configuration settings.
 server             | The directory containing the management server configuration.
 client             | The directory containing the appearance and parameters for users.
 database           | The directory for working with the database.
----------------------------------------
 
 - Directory client in the project.
 
@@ -171,21 +172,22 @@ main.py            | The file for connecting to the service via the client.
 screens.py         | The main file for processing the client's visual components.
 views.py           | The file for selector color, header and footer.
 state.py           | The file that processes the client's status (for example: whether the user is registered (`login`) or is in a chat: `private`, `global`).
----------------------------------------
 
 - Directory database in the project.
 
 File name | Content of File/Directory
 -------------------|------------------
 db.py            | The file for working with the database: insert, delete, update.
----------------------------------------
+
 
 - Directory server in the project.
 
 File name | Content of File/Directory
 -------------------|------------------
 main.py            | The file for launching and displaying the main chat for the server and clients, functions in verifying user authorization and sending messages.
+
 ---
+
 ## **👤 Contacts**
 * `email`: Dmitrijzloj2006@yandex.ru
 * `gitflic`: https://gitflic.ru/user/cylindr
